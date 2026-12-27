@@ -35,6 +35,7 @@ SERIES = {
     "inflation":(WDI, "fp_cpi_totl_zg", 1960, 1, 1),
     "fx":       (WDI, "pa_nus_fcrf", 1960, 1, 2),
     "pop":      (WDI, "sp_pop_totl", 1960, 1e6, 2),
+    "young":    (WDI, "sp_pop_0014_to_zs", 1960, 1, 1),
     "old":      (WDI, "sp_pop_65up_to_zs", 1960, 1, 1),
     "urban":    (WDI, "sp_urb_totl_in_zs", 1960, 1, 1),
     "agri":     (WDI, "nv_agr_totl_zs", 1960, 1, 1),
@@ -68,6 +69,10 @@ SERIES = {
 
 # Central Bank of Sri Lanka, Annual Economic Review 2025: total revenue, % of GDP
 REVENUE_2025 = 16.6
+# IMF Country Report 26/111 (May 2026): interest 2,501 of revenue 5,449 (Rs billion);
+# reserves $6,838 million, 3.1 months of imports, at the end of 2025
+INTEREST_2025 = 45.9
+RESERVES_2025, MONTHS_2025 = 6.84, 3.1
 
 
 def get(url, name):
@@ -131,6 +136,24 @@ pop = {int(r["Year"]): float(r["Population"]) for r in csv.DictReader(io.StringI
 inc = {out["income"]["lka"][0] + i: v for i, v in enumerate(out["income"]["lka"][1:])}
 total = {y: inc[y] * pop[y] for y in range(1940, 1962)}
 out["growth_old"] = {"lka": pack({y: (total[y] / total[y - 1] - 1) * 100 for y in range(1941, 1962)}, 1941)}
+
+out["interest"]["lka"].append(INTEREST_2025)
+out["reserves"]["lka"].append(RESERVES_2025)
+out["months"]["lka"].append(MONTHS_2025)
+# People, in millions: Maddison to 1959, World Bank after
+wb = {out["pop"]["lka"][0] + i: v for i, v in enumerate(out["pop"]["lka"][1:])}
+out["people"] = {"lka": pack({**{y: v / 1e6 for y, v in pop.items() if 1940 <= y < 1960}, **wb}, 1940, 1, 2)}
+
+# IMF World Economic Outlook, history and forecast to 2031, for the "what next" scene
+def ahead(code, dec=1):
+    d = {y: v for y, v in imf(code)["lka"].items() if 2015 <= y <= 2031}
+    return {"lka": [min(d)] + [round(d[y], dec) if dec else round(d[y]) for y in sorted(d)]}
+
+
+out["f_income"] = ahead("NGDPDPC", 0)
+out["f_growth"] = ahead("NGDP_RPCH")
+out["f_prices"] = ahead("PCPIPCH")
+out["f_debt"] = ahead("GGXWDG_NGDP")
 
 js = "/* Built by scripts/build_data.py. Each series is [first year, value, value, ...]. */\nwindow.DATA={\n"
 js += ",\n".join(f"{k}:{json.dumps(v, separators=(',', ':'))}" for k, v in out.items()) + "\n};\n"
