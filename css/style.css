@@ -141,3 +141,10 @@ footer li{margin-bottom:10px;max-width:78ch}footer ul{padding-left:20px}footer h
 
 @media(max-width:759px){#scene{height:clamp(230px,34svh,330px)}.cab{padding-top:12px}#jc{margin-top:4px}}
 @media(min-width:960px){.head{position:relative;z-index:1;pointer-events:none}#scene{margin-top:-110px;height:clamp(280px,44vh,520px)}}
+
+/* logo: a bo leaf, as on the national flag, holding a rising line */
+.brand{display:flex;align-items:center;gap:8px;color:#fff}.brand b{color:#ffb33b}.brand img,.name img{display:block}
+.head .name{display:none}
+@media(max-width:1379px){.brand span{display:none}}
+@media(max-width:759px){.head .name{display:flex;align-items:center;gap:9px;margin:0 0 10px;font:800 26px/1 var(--big)}.head{padding-top:16px}}
+.brand img{background:#fff;border-radius:10px;padding:3px}

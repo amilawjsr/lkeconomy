@@ -1,8 +1,10 @@
-# Sri Lanka's economy explained
+# LKEconomy
+
+**Live site: https://amilawjsr.github.io/lkeconomy/**
 
 An interactive, mobile-first story of the Sri Lankan economy from 1940 to today, in plain language, compared with 15 Asian countries.
 
-Open `index.html` in a browser. There is no build step and no dependency beyond two Google Fonts. To host it, turn on GitHub Pages for this repository.
+Open `index.html` in a browser. There is no build step and no dependency beyond two Google Fonts.
 
 | File | What it holds |
 |---|---|
@@ -11,6 +13,7 @@ Open `index.html` in a browser. There is no build step and no dependency beyond 
 | `js/meta.js` | Name, unit and plain-language meaning of every indicator |
 | `js/charts.js` | Small SVG chart kit |
 | `js/app.js` | The train, the race, sliders, report card and explorer |
+| `img/` | Logo, phone icon and link-preview picture |
 | `data/data.js` | Generated numbers |
 | `scripts/build_data.py` | Rebuilds `data/data.js` |
 
